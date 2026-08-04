@@ -34,6 +34,11 @@ export interface DbProduct {
   brand_id?: string;
   category_id?: string;
   lang?: string;
+  material?: string;
+  gold_weight?: string;
+  stone_weight?: string;
+  linkedSku?: string;
+  linked_sku?: string;
 }
 
 // Normalized shape the storefront pages consume
@@ -52,6 +57,10 @@ export interface CatalogProduct {
   purity?: string;
   sku?: string;
   availability?: string;
+  material?: string;
+  goldWeight: number;
+  stoneWeight: number;
+  linkedSku?: string;
 }
 
 const PLACEHOLDER = "/images/ring1.png";
@@ -82,6 +91,10 @@ export function mapDbProduct(doc: DbProduct): CatalogProduct {
     purity: doc.brand_id ? PURITY_BY_BRAND[doc.brand_id] : undefined,
     sku: doc.sku,
     availability: doc.availability,
+    material: doc.material,
+    goldWeight: Number(doc.gold_weight) || 0,
+    stoneWeight: Number(doc.stone_weight) || 0,
+    linkedSku: doc.linkedSku || doc.linked_sku || undefined,
   };
 }
 

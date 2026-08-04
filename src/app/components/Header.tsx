@@ -274,10 +274,23 @@ export function Header() {
     };
   }, [accountMenuOpen]);
 
-  const goldRates = {
+  // Live gold rates from the backend (falls back to defaults until loaded)
+  const [goldRates, setGoldRates] = useState<Record<string, string>>({
     "24K": "₹15,093",
     "22K": "₹13,835",
-  };
+  });
+  useEffect(() => {
+    const base = process.env.NEXT_PUBLIC_API_URL || "/api";
+    fetch(`${base}/goldrate/getLatestGoldRate`)
+      .then((r) => r.json())
+      .then((d) => {
+        if (d?.success && d.rate) {
+          const fmt = (n: number) => "₹" + Number(n).toLocaleString("en-IN");
+          setGoldRates({ "24K": fmt(d.rate.gold24KT), "22K": fmt(d.rate.gold22KT) });
+        }
+      })
+      .catch(() => {});
+  }, []);
 
   const megaTabs = [
     "Category",

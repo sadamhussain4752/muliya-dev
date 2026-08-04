@@ -59,7 +59,7 @@ export default function ContactUsPage() {
                     type="text" 
                     required
                     className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#E92247] focus:ring-2 focus:ring-[#E92247]/20 outline-none transition-all"
-                    placeholder="John"
+                    placeholder=""
                   />
                 </div>
                 <div>
@@ -68,7 +68,7 @@ export default function ContactUsPage() {
                     type="text" 
                     required
                     className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#E92247] focus:ring-2 focus:ring-[#E92247]/20 outline-none transition-all"
-                    placeholder="Doe"
+                    placeholder=""
                   />
                 </div>
               </div>
@@ -79,7 +79,7 @@ export default function ContactUsPage() {
                   type="email" 
                   required
                   className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#E92247] focus:ring-2 focus:ring-[#E92247]/20 outline-none transition-all"
-                  placeholder="john@example.com"
+                  placeholder=""
                 />
               </div>
               
@@ -88,7 +88,7 @@ export default function ContactUsPage() {
                 <input 
                   type="tel" 
                   className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#E92247] focus:ring-2 focus:ring-[#E92247]/20 outline-none transition-all"
-                  placeholder="+91 98765 43210"
+                  placeholder="+91 00000 00000"
                 />
               </div>
               

@@ -8,6 +8,7 @@ import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import { ImageWithFallbackNext } from "@/app/components/ImageWithFallbackNext";
 import { useCatalogProducts, type CatalogProduct } from "@/lib/catalog";
+import { ProductGallery } from "@/app/components/ProductGallery";
 
 const formatINR = (value: number) => new Intl.NumberFormat("en-IN").format(value);
 
@@ -74,34 +75,7 @@ export default function GoldCoinDetailPage({ params }: { params: Promise<{ id: s
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
-          <div className="space-y-4">
-            <div className="relative aspect-square bg-gray-100 rounded-2xl overflow-hidden">
-              <ImageWithFallbackNext
-                src={product.image}
-                alt={product.name}
-                fill
-                className="object-cover"
-              />
-              {discount > 0 && (
-                <div className="absolute top-4 left-4 bg-red-500 text-white px-3 py-1 rounded-md text-sm font-semibold">
-                  {discount}% OFF
-                </div>
-              )}
-            </div>
-            
-            <div className="grid grid-cols-4 gap-2">
-              {[1, 2, 3, 4].map((i) => (
-                <div key={i} className="aspect-square bg-gray-100 rounded-lg overflow-hidden">
-                  <ImageWithFallbackNext
-                    src={product.image}
-                    alt={`${product.name} view ${i}`}
-                    fill
-                    className="object-cover"
-                  />
-                </div>
-              ))}
-            </div>
-          </div>
+          <ProductGallery images={product.images} alt={product.name} />
 
           <div className="space-y-6">
             <div>

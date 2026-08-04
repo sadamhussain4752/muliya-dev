@@ -1,11 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { MapPin, Phone, Clock, Navigation, Search, Store, Mail } from "lucide-react";
 import { seo } from "@/app/seo";
+import { getImageUrl } from "@/lib/api";
 
 interface StoreLocation {
   id: string;
@@ -24,7 +25,44 @@ interface StoreLocation {
   pageUrl?: string;
 }
 
-const stores: StoreLocation[] = [
+interface ApiBranch {
+  _id: string;
+  name?: string;
+  address?: string;
+  phone?: string;
+  googleMapsUrl?: string;
+  image?: string;
+  isActive?: boolean;
+}
+
+// Map a backend Branch document to the StoreLocation shape the page renders.
+function mapBranch(b: ApiBranch): StoreLocation {
+  const pincode = (b.address?.match(/(\d{6})/) || [])[1] || "";
+  const city =
+    (b.name || "")
+      .replace(/^\s*(shyama\s+)?muliya\s+gold\s*&?\s*diamonds\s*/i, "")
+      .replace(/\(.*?\)/g, "")
+      .trim() ||
+    (b.address || "").split(",").map((s) => s.trim()).filter(Boolean).slice(-3)[0] ||
+    "";
+  return {
+    id: b._id,
+    name: b.name || "",
+    address: b.address || "",
+    city,
+    state: "Karnataka",
+    pincode,
+    phone: String(b.phone || "").split(/[,/]/).map((p) => p.trim()).filter(Boolean),
+    email: "",
+    hours: "10:00 AM – 8:00 PM",
+    lat: 0,
+    lng: 0,
+    image: getImageUrl(b.image) || "/images/Bengaluru-showroom.jpg",
+    mapUrl: b.googleMapsUrl || "",
+  };
+}
+
+const FALLBACK_STORES: StoreLocation[] = [
   {
     id: "1",
     name: "Shyama Muliya Gold & Diamonds Puttur",
@@ -165,12 +203,25 @@ const stores: StoreLocation[] = [
   },
 ];
 
-const cities = ["All", "Puttur", "Belthangady", "Bengaluru", "Madikeri", "Gonikoppal", "Somwarpet", "Nelyadi"];
-
 export default function StoreLocatorPage() {
   const router = useRouter();
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCity, setSelectedCity] = useState("All");
+  const [stores, setStores] = useState<StoreLocation[]>(FALLBACK_STORES);
+
+  // Load showrooms from the backend (falls back to the static list).
+  useEffect(() => {
+    const base = process.env.NEXT_PUBLIC_API_URL || "/api";
+    fetch(`${base}/branches/getBranches`)
+      .then((r) => r.json())
+      .then((res) => {
+        const branches: ApiBranch[] = (res?.branches ?? []).filter((b: ApiBranch) => b.isActive !== false);
+        if (branches.length > 0) setStores(branches.map(mapBranch));
+      })
+      .catch(() => {});
+  }, []);
+
+  const cities = ["All", ...Array.from(new Set(stores.map((s) => s.city).filter(Boolean)))];
 
   const filteredStores = stores.filter((store) => {
     const matchesSearch =
@@ -198,7 +249,7 @@ export default function StoreLocatorPage() {
           src="/images/ourshowroomimage.jpeg"
           alt="Our Showrooms Banner"
           className="w-full object-cover"
-          style={{ height: "50vh" }}
+          style={{ height: "80vh" }}
           loading="lazy"
           decoding="async"
         />

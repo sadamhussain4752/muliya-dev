@@ -8,6 +8,8 @@ import { useCart } from "@/app/context/CartContext";
 import { toast } from "sonner";
 import { useState } from "react";
 import { useCatalogProducts, type CatalogProduct } from "@/lib/catalog";
+import { ProductGallery } from "@/app/components/ProductGallery";
+import { MetalPriceToggle } from "@/app/components/MetalPriceToggle";
 
 type Product = CatalogProduct & { details?: string[] };
 
@@ -17,6 +19,7 @@ export default function NecklaceDetailPage() {
   const router = useRouter();
   const { addToCart } = useCart();
   const [quantity, setQuantity] = useState(1);
+  const [activePrice, setActivePrice] = useState(0);
 
   const { products, loading } = useCatalogProducts({ brand: "gold", category: "Necklace" });
   const product = products.find((p) => p.id === params.id);
@@ -40,12 +43,12 @@ export default function NecklaceDetailPage() {
   }
 
   const handleAddToCart = () => {
-    addToCart({ id: product.id, name: product.name, price: product.price, originalPrice: product.originalPrice, image: product.image, collection: product.category, collectionSlug: "gold-necklaces-banglore" });
+    addToCart({ id: product.id, name: product.name, price: activePrice || product.price, originalPrice: product.originalPrice, image: product.image, collection: product.category, collectionSlug: "gold-necklaces-banglore" });
     toast.success(`${product.name} added to cart!`);
   };
 
   const handleBuyNow = () => {
-    addToCart({ id: product.id, name: product.name, price: product.price, originalPrice: product.originalPrice, image: product.image, collection: product.category, collectionSlug: "gold-necklaces-banglore" });
+    addToCart({ id: product.id, name: product.name, price: activePrice || product.price, originalPrice: product.originalPrice, image: product.image, collection: product.category, collectionSlug: "gold-necklaces-banglore" });
     toast.success(`${product.name} added to cart! Redirecting to checkout...`);
     setTimeout(() => {
       router.push("/checkout");
@@ -72,19 +75,7 @@ export default function NecklaceDetailPage() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
-          <div className="space-y-4">
-            <div className="relative aspect-square bg-gray-100 rounded-2xl overflow-hidden">
-              <Image src={product.image} alt={product.name} fill className="object-cover" priority />
-              {discount > 0 && <div className="absolute top-4 left-4 bg-[#E92247] text-white px-3 py-1 rounded-full text-sm font-medium">{discount}% OFF</div>}
-            </div>
-            <div className="grid grid-cols-4 gap-3">
-              {[1,2,3,4].map((i) => (
-                <div key={i} className="relative aspect-square bg-gray-100 rounded-lg overflow-hidden cursor-pointer hover:ring-2 hover:ring-[#E92247] transition-all">
-                  <Image src={product.image} alt={`${product.name} view ${i}`} fill className="object-cover" />
-                </div>
-              ))}
-            </div>
-          </div>
+          <ProductGallery images={product.images} alt={product.name} />
 
           <div className="space-y-6">
             <div>
@@ -93,10 +84,15 @@ export default function NecklaceDetailPage() {
               <p className="text-gray-600 mt-2">{product.description}</p>
             </div>
 
-            <div className="flex items-baseline gap-3">
-              <span className="text-3xl font-bold text-gray-900">₹{product.price.toLocaleString()}</span>
-              {product.originalPrice && <><span className="text-lg text-gray-400 line-through">₹{product.originalPrice.toLocaleString()}</span><span className="text-green-600 text-sm font-medium">Save ₹{(product.originalPrice - product.price).toLocaleString()}</span></>}
-            </div>
+            <MetalPriceToggle
+              goldWeight={product.goldWeight}
+              stoneWeight={product.stoneWeight}
+              basePrice={product.price}
+              material={product.material}
+              linkedSku={product.linkedSku}
+              originalPrice={product.originalPrice}
+              onPriceChange={setActivePrice}
+            />
 
             <div className="grid grid-cols-2 gap-4 py-4 border-y border-gray-200">
               <div><span className="text-sm text-gray-500">Weight</span><p className="font-medium text-gray-900">{product.weight}</p></div>

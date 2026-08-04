@@ -8,6 +8,7 @@ import { useCart } from "@/app/context/CartContext";
 import { toast } from "sonner";
 import { useState } from "react";
 import { useCatalogProducts, type CatalogProduct } from "@/lib/catalog";
+import { MetalPriceToggle } from "@/app/components/MetalPriceToggle";
 
 type Product = CatalogProduct & { details?: string[] };
 
@@ -17,6 +18,7 @@ export default function SilverProductDetailPage() {
   const router = useRouter();
   const { addToCart } = useCart();
   const [quantity, setQuantity] = useState(1);
+  const [activePrice, setActivePrice] = useState(0);
   const { products, loading } = useCatalogProducts({ brand: "silver" });
 
   const product = products.find((p) => p.id === params.id);
@@ -48,7 +50,7 @@ export default function SilverProductDetailPage() {
     addToCart({ 
       id: product.id, 
       name: product.name, 
-      price: product.price, 
+      price: activePrice || product.price, 
       originalPrice: product.originalPrice, 
       image: product.image, 
       collection: product.category, 
@@ -61,7 +63,7 @@ export default function SilverProductDetailPage() {
     addToCart({ 
       id: product.id, 
       name: product.name, 
-      price: product.price, 
+      price: activePrice || product.price, 
       originalPrice: product.originalPrice, 
       image: product.image, 
       collection: product.category, 
@@ -140,15 +142,15 @@ export default function SilverProductDetailPage() {
             </div>
 
             {/* Price */}
-            <div className="flex items-baseline gap-3">
-              <span className="text-3xl font-bold text-gray-900">₹{product.price.toLocaleString()}</span>
-              {product.originalPrice && (
-                <>
-                  <span className="text-lg text-gray-400 line-through">₹{product.originalPrice.toLocaleString()}</span>
-                  <span className="text-green-600 text-sm font-medium">Save ₹{(product.originalPrice - product.price).toLocaleString()}</span>
-                </>
-              )}
-            </div>
+            <MetalPriceToggle
+              goldWeight={product.goldWeight}
+              stoneWeight={product.stoneWeight}
+              basePrice={product.price}
+              material={product.material}
+              linkedSku={product.linkedSku}
+              originalPrice={product.originalPrice}
+              onPriceChange={setActivePrice}
+            />
 
             {/* Specifications */}
             <div className="grid grid-cols-2 gap-4 py-4 border-y border-gray-200">
