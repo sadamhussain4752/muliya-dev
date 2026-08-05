@@ -9,6 +9,7 @@ import { toast } from "sonner";
 import { useState, useEffect } from "react";
 import { useCatalogProducts } from "@/lib/catalog";
 import { MetalPriceToggle } from "@/app/components/MetalPriceToggle";
+import { ProductBreakdown } from "@/app/components/ProductBreakdown";
 
 const AUTO_ROTATE_MS = 5000;
 
@@ -223,6 +224,8 @@ export default function ProductDetailPage() {
             </div>
           </div>
         </div>
+
+        <ProductBreakdown product={product} />
       </div>
     </main>
   );

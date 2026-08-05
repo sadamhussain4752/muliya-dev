@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 
 const DIAMOND_RATE = 50000; // ₹ per carat
 const MAKING = 1.12; // 12% making charge
+const GST = 1.03; // 3% GST
 const GOLD_18K_FALLBACK = 10815;
 
 const fmt = (v: number) => new Intl.NumberFormat("en-IN").format(v);
@@ -77,8 +78,8 @@ export function MetalPriceToggle({
   const { goldPrice, diamondPrice, canToggle } = useMemo(() => {
     const rate = gold18k ?? GOLD_18K_FALLBACK;
     if (goldWeight <= 0) return { goldPrice: basePrice, diamondPrice: basePrice, canToggle: false };
-    const gp = round10(goldWeight * rate * MAKING);
-    const dp = round10((goldWeight * rate + stoneWeight * DIAMOND_RATE) * MAKING);
+    const gp = round10(goldWeight * rate * MAKING * GST);
+    const dp = round10((goldWeight * rate + stoneWeight * DIAMOND_RATE) * MAKING * GST);
     return { goldPrice: gp, diamondPrice: dp, canToggle: stoneWeight > 0 && dp !== gp };
   }, [gold18k, goldWeight, stoneWeight, basePrice]);
 

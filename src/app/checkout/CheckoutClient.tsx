@@ -170,6 +170,14 @@ export default function CheckoutClient() {
   const discount = coupon?.discount ?? 0;
   const payableTotal = Math.max(0, totalPrice - discount);
 
+  // Break the cart total back into metal value + making + GST
+  // (item prices already include 12% making and 3% GST).
+  const MAKING_RATE = 0.12;
+  const GST_RATE = 0.03;
+  const baseValue = totalPrice / ((1 + MAKING_RATE) * (1 + GST_RATE));
+  const makingCharge = baseValue * MAKING_RATE;
+  const gstAmount = baseValue * (1 + MAKING_RATE) * GST_RATE;
+
   /** Creates the order server-side. Prices and the coupon are recalculated there. */
   const createOrder = async (delivery: "Cash" | "Card"): Promise<CreatedOrder> => {
     const data = await apiFetch<{ success: boolean; order: CreatedOrder }>("/api/order/create", {
@@ -577,6 +585,18 @@ export default function CheckoutClient() {
 
               <div className="border-t border-gray-200 pt-4 space-y-2">
                 <div className="flex justify-between text-gray-600 text-sm">
+                  <span>Metal / stone value</span>
+                  <span>{formatPrice(Math.round(baseValue))}</span>
+                </div>
+                <div className="flex justify-between text-gray-600 text-sm">
+                  <span>Making charges (12%)</span>
+                  <span>{formatPrice(Math.round(makingCharge))}</span>
+                </div>
+                <div className="flex justify-between text-gray-600 text-sm">
+                  <span>GST (3%)</span>
+                  <span>{formatPrice(Math.round(gstAmount))}</span>
+                </div>
+                <div className="flex justify-between text-gray-900 text-sm font-medium border-t border-gray-100 pt-2">
                   <span>Subtotal ({totalItems} items)</span>
                   <span>{formatPrice(totalPrice)}</span>
                 </div>

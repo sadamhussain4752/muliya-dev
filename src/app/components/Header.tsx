@@ -278,6 +278,7 @@ export function Header() {
   const [goldRates, setGoldRates] = useState<Record<string, string>>({
     "24K": "₹15,093",
     "22K": "₹13,835",
+    "18K": "₹11,320",
   });
   useEffect(() => {
     const base = process.env.NEXT_PUBLIC_API_URL || "/api";
@@ -286,7 +287,12 @@ export function Header() {
       .then((d) => {
         if (d?.success && d.rate) {
           const fmt = (n: number) => "₹" + Number(n).toLocaleString("en-IN");
-          setGoldRates({ "24K": fmt(d.rate.gold24KT), "22K": fmt(d.rate.gold22KT) });
+          const rates: Record<string, string> = {
+            "24K": fmt(d.rate.gold24KT),
+            "22K": fmt(d.rate.gold22KT),
+          };
+          if (d.rate.gold18KT) rates["18K"] = fmt(d.rate.gold18KT);
+          setGoldRates(rates);
         }
       })
       .catch(() => {});

@@ -10,6 +10,7 @@ import { useState } from "react";
 import { useCatalogProducts, type CatalogProduct } from "@/lib/catalog";
 import { ProductGallery } from "@/app/components/ProductGallery";
 import { MetalPriceToggle } from "@/app/components/MetalPriceToggle";
+import { ProductBreakdown } from "@/app/components/ProductBreakdown";
 
 type Product = CatalogProduct & { details?: string[] };
 
@@ -124,56 +125,7 @@ export default function HaaramDetailPage() {
         </div>
 
         {/* Price Breakup */}
-        <div className="mt-12 md:mt-16">
-          <h2 className="text-xl font-serif text-gray-900 mb-6">Price Breakup</h2>
-          <div className="bg-gray-50 rounded-xl p-6">
-            <div className="space-y-3">
-              <div className="flex justify-between text-sm">
-                <span className="text-gray-600">Gold Rate (per gram)</span>
-                <span className="text-gray-900 font-medium">₹13,835</span>
-              </div>
-              <div className="flex justify-between text-sm">
-                <span className="text-gray-600">Gold Weight</span>
-                <span className="text-gray-900 font-medium">{product.weight}</span>
-              </div>
-              <div className="flex justify-between text-sm">
-                <span className="text-gray-600">Making Charges</span>
-                <span className="text-gray-900 font-medium">Rs. {Math.round(product.price * 0.15).toLocaleString()}</span>
-              </div>
-              <div className="flex justify-between text-sm">
-                <span className="text-gray-600">GST (3%)</span>
-                <span className="text-gray-900 font-medium">Rs. {Math.round(product.price * 0.03).toLocaleString()}</span>
-              </div>
-              <div className="border-t pt-3 mt-3">
-                <div className="flex justify-between">
-                  <span className="text-gray-900 font-medium">Total Price</span>
-                  <span className="text-xl font-bold text-[#E92247]">Rs. {product.price.toLocaleString()}</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div className="mt-12 md:mt-16">
-          <h2 className="text-xl font-serif text-gray-900 mb-6">Product Details</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div className="bg-gray-50 rounded-xl p-6">
-              <h3 className="font-medium text-gray-900 mb-4">Specifications</h3>
-              <ul className="space-y-3">
-                <li className="flex justify-between text-sm"><span className="text-gray-600">Product Code</span><span className="text-gray-900 font-medium">{product.id.toUpperCase()}</span></li>
-                <li className="flex justify-between text-sm"><span className="text-gray-600">Category</span><span className="text-gray-900 font-medium">{product.category}</span></li>
-                <li className="flex justify-between text-sm"><span className="text-gray-600">Material</span><span className="text-gray-900 font-medium">{product.purity}</span></li>
-                <li className="flex justify-between text-sm"><span className="text-gray-600">Weight</span><span className="text-gray-900 font-medium">{product.weight}</span></li>
-              </ul>
-            </div>
-            <div className="bg-gray-50 rounded-xl p-6">
-              <h3 className="font-medium text-gray-900 mb-4">Highlights</h3>
-              <ul className="space-y-2">
-                {product.details?.map((detail, index) => (<li key={index} className="flex items-start gap-2 text-sm text-gray-700"><Check className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />{detail}</li>))}
-              </ul>
-            </div>
-          </div>
-        </div>
+        <ProductBreakdown product={product} />
       </div>
     </main>
   );
