@@ -4,13 +4,12 @@ import { useState, useEffect } from "react";
 import { ImageBannerSwiper } from "@/app/components/ImageBannerSwiper";
 
 const STATIC_IMAGES = [
-  "/images/new_banner/Artboard 1 copy 3.png",
-  "/images/new_banner/Artboard 1 copy 5.jpg",
-  "/images/new_banner/Artboard 1 copy 6.jpg",
-  "/images/new_banner/Artboard 1 copy.jpg",
-  "/images/new_banner/Artboard 2 copy.jpg",
-  "/images/new_banner/Artboard 2.jpg",
-  "/images/new_banner/World Record.jpg",
+  "/images/new_banner/Artboard 1 copy 3 clean.png",
+  "/images/new_banner/Artboard 1 copy 5 clean.jpg",
+  "/images/new_banner/Artboard 1 copy 6 clean.jpg",
+  "/images/new_banner/Artboard 1 copy clean.jpg",
+  "/images/new_banner/Artboard 2 copy clean.jpg",
+  "/images/new_banner/Artboard 2 clean.jpg",
 ];
 
 function getBannerImageUrl(path?: string | null): string {
